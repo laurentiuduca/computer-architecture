@@ -1,0 +1,26 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Wed Nov 12 12:42:02 2025
+[*]
+[dumpfile] "/home/laur/lucru/cn/computer-architecture/reg/dump.vcd"
+[dumpfile_mtime] "Wed Nov 12 12:40:30 2025"
+[dumpfile_size] 1028
+[savefile] "/home/laur/lucru/cn/computer-architecture/reg/s.gtkw"
+[timestart] 0
+[size] 1000 600
+[pos] -1 -1
+*-13.830063 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] testreg.
+[treeopen] testreg.r0.
+[sst_width] 278
+[signals_width] 78
+[sst_expanded] 1
+[sst_vpaned_height] 157
+@28
+testreg.clk
+testreg.d
+testreg.q
+testreg.r0.l0.cmd
+testreg.r0.q0
+[pattern_trace] 1
+[pattern_trace] 0

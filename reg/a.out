@@ -1,0 +1,117 @@
+#! /usr/local/bin/vvp
+:ivl_version "13.0 (devel)" "(s20221226-572-gb74511974)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/local/lib/ivl/system.vpi";
+:vpi_module "/usr/local/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/local/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/local/lib/ivl/v2005_math.vpi";
+:vpi_module "/usr/local/lib/ivl/va_math.vpi";
+S_0x642d17090670 .scope module, "testreg" "testreg" 2 24;
+ .timescale -9 -12;
+v0x642d170a8890_0 .var *"_ivl_0", 0 0; Local signal
+v0x642d170a8970_0 .var "clk", 0 0;
+v0x642d170a8a30_0 .var "d", 0 0;
+v0x642d170a8ad0_0 .net "q", 0 0, L_0x642d170a92b0;  1 drivers
+S_0x642d17090800 .scope module, "r0" "myreg" 2 30, 2 15 0, S_0x642d17090670;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "d";
+    .port_info 2 /OUTPUT 1 "q";
+L_0x642d170a8f20 .functor NOT 1, v0x642d170a8970_0, C4<0>, C4<0>, C4<0>;
+v0x642d170a8510_0 .net "clk", 0 0, v0x642d170a8970_0;  1 drivers
+v0x642d170a8600_0 .net "d", 0 0, v0x642d170a8a30_0;  1 drivers
+v0x642d170a8710_0 .net "q", 0 0, L_0x642d170a92b0;  alias, 1 drivers
+v0x642d170a87b0_0 .net "q0", 0 0, L_0x642d170a8e60;  1 drivers
+S_0x642d17091b40 .scope module, "l0" "mylatch" 2 19, 2 9 0, S_0x642d17090800;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "cmd";
+    .port_info 1 /INPUT 1 "d";
+    .port_info 2 /OUTPUT 1 "q";
+v0x642d170a74a0_0 .net "cmd", 0 0, L_0x642d170a8f20;  1 drivers
+v0x642d170a7560_0 .net "d", 0 0, v0x642d170a8a30_0;  alias, 1 drivers
+v0x642d170a7630_0 .net "q", 0 0, L_0x642d170a8e60;  alias, 1 drivers
+S_0x642d17091d90 .scope module, "mux0" "mymux" 2 11, 2 3 0, S_0x642d17091b40;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "in0";
+    .port_info 1 /INPUT 1 "in1";
+    .port_info 2 /INPUT 1 "sel";
+    .port_info 3 /OUTPUT 1 "out";
+L_0x642d170a8ca0 .functor AND 1, L_0x642d170a8c00, L_0x642d170a8e60, C4<1>, C4<1>;
+L_0x642d170a8d60 .functor AND 1, L_0x642d170a8f20, v0x642d170a8a30_0, C4<1>, C4<1>;
+L_0x642d170a8e60 .functor OR 1, L_0x642d170a8ca0, L_0x642d170a8d60, C4<0>, C4<0>;
+v0x642d17092300_0 .net *"_ivl_1", 0 0, L_0x642d170a8c00;  1 drivers
+v0x642d170a6f40_0 .net *"_ivl_2", 0 0, L_0x642d170a8ca0;  1 drivers
+v0x642d170a7020_0 .net *"_ivl_4", 0 0, L_0x642d170a8d60;  1 drivers
+v0x642d170a70e0_0 .net "in0", 0 0, L_0x642d170a8e60;  alias, 1 drivers
+v0x642d170a71a0_0 .net "in1", 0 0, v0x642d170a8a30_0;  alias, 1 drivers
+v0x642d170a72b0_0 .net "out", 0 0, L_0x642d170a8e60;  alias, 1 drivers
+v0x642d170a7350_0 .net "sel", 0 0, L_0x642d170a8f20;  alias, 1 drivers
+L_0x642d170a8c00 .reduce/nor L_0x642d170a8f20;
+S_0x642d170a7770 .scope module, "l1" "mylatch" 2 20, 2 9 0, S_0x642d17090800;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "cmd";
+    .port_info 1 /INPUT 1 "d";
+    .port_info 2 /OUTPUT 1 "q";
+v0x642d170a8210_0 .net "cmd", 0 0, v0x642d170a8970_0;  alias, 1 drivers
+v0x642d170a82d0_0 .net "d", 0 0, L_0x642d170a8e60;  alias, 1 drivers
+v0x642d170a8400_0 .net "q", 0 0, L_0x642d170a92b0;  alias, 1 drivers
+S_0x642d170a79c0 .scope module, "mux0" "mymux" 2 11, 2 3 0, S_0x642d170a7770;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "in0";
+    .port_info 1 /INPUT 1 "in1";
+    .port_info 2 /INPUT 1 "sel";
+    .port_info 3 /OUTPUT 1 "out";
+L_0x642d170a9190 .functor AND 1, L_0x642d170a90f0, L_0x642d170a92b0, C4<1>, C4<1>;
+L_0x642d170a9220 .functor AND 1, v0x642d170a8970_0, L_0x642d170a8e60, C4<1>, C4<1>;
+L_0x642d170a92b0 .functor OR 1, L_0x642d170a9190, L_0x642d170a9220, C4<0>, C4<0>;
+v0x642d170a7bc0_0 .net *"_ivl_1", 0 0, L_0x642d170a90f0;  1 drivers
+v0x642d170a7ca0_0 .net *"_ivl_2", 0 0, L_0x642d170a9190;  1 drivers
+v0x642d170a7d80_0 .net *"_ivl_4", 0 0, L_0x642d170a9220;  1 drivers
+v0x642d170a7e70_0 .net "in0", 0 0, L_0x642d170a92b0;  alias, 1 drivers
+v0x642d170a7f30_0 .net "in1", 0 0, L_0x642d170a8e60;  alias, 1 drivers
+v0x642d170a8020_0 .net "out", 0 0, L_0x642d170a92b0;  alias, 1 drivers
+v0x642d170a80c0_0 .net "sel", 0 0, v0x642d170a8970_0;  alias, 1 drivers
+L_0x642d170a90f0 .reduce/nor v0x642d170a8970_0;
+    .scope S_0x642d17090670;
+T_0 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x642d170a8970_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x642d170a8a30_0, 0, 1;
+    %end;
+    .thread T_0;
+    .scope S_0x642d17090670;
+T_1 ;
+    %load/vec4 v0x642d170a8970_0;
+    %inv;
+    %store/vec4 v0x642d170a8890_0, 0, 1;
+    %pushi/vec4 5000, 0, 64;
+    %ix/vec4 4;
+    %delayx 4;
+    %load/vec4 v0x642d170a8890_0;
+    %store/vec4 v0x642d170a8970_0, 0, 1;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_0x642d17090670;
+T_2 ;
+    %vpi_call 2 33 "$dumpfile", "dump.vcd" {0 0 0};
+    %vpi_call 2 34 "$dumpvars" {0 0 0};
+    %delay 6000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x642d170a8a30_0, 0, 1;
+    %delay 20000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x642d170a8a30_0, 0, 1;
+    %delay 20000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x642d170a8a30_0, 0, 1;
+    %delay 20000, 0;
+    %vpi_call 2 39 "$finish" {0 0 0};
+    %end;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "reg.v";

@@ -1,0 +1,23 @@
+Errata
+======
+
+1. Listing 9-4 should be:
+"
+git clone --depth=1 git://gcc.gnu.org/git/gcc.git gcc
+git clone --depth=1 git://sourceware.org/git/binutils-gdb.git
+git clone --depth=1 git://sourceware.org/git/newlib-cygwin.git
+mkdir combined
+cd combined
+ln -s ../newlib-cygwin/* .
+ln -sf ../binutils-gdb/* .
+ln -sf ../gcc/* .
+mkdir build
+cd build
+../configure --target=riscv32-embedded-elf --enable-languages=c --disable-shared --disable-threads --disable-multilib --disable-gdb --disable-libssp --with-newlib  --with-arch-rv32e --with-abi=ilp32e --prefix=/usr/local/share/gcc-riscv32-embedded-elf
+make -j4
+make
+sudo make install
+Listing 9-4. Compiling gcc for darkriscv RV32E [DarkRV]
+"
+
+Because my editor automatically replaced "--" with "–".
