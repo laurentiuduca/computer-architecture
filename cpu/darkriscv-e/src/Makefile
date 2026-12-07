@@ -40,14 +40,14 @@ ifndef CROSS
     #ENDIAN = _le # gcc for little-endian
     #ENDIAN = _be # gcc for big-endian
 
-    CROSS = riscv32-embedded$(ENDIAN)-elf
+    CROSS = riscv-none-elf
     #CROSS = riscv-elf
     #CROSS = riscv32-unknown-elf
     #CROSS = riscv32-embedded-elf
     
-    CCPATH = /usr/local/share/gcc-$(CROSS)/bin/
+    CCPATH = /home/laur/lucru/rtos/riscv-none-elf-gcc/bin
     #CCPATH = /usr/local/share/toolchain-$(CROSS)/bin
-    HARVARD = 1
+    #HARVARD = 1
 endif
 
 ifndef BUILD

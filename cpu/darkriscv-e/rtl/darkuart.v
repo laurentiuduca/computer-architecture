@@ -108,11 +108,12 @@ module darkuart
             begin
                 UART_XFIFO <= DATA_INPUT[15:8];
 `ifdef SIMULATION
+                //$write("c");
                 // print the UART output to console! :)
-                if(DATA_INPUT[15:8]!=13) // remove the '\r'
-                begin
+                //if(DATA_INPUT[15:8]!=13) // remove the '\r'
+                //begin
                     $write("%c",DATA_INPUT[15:8]);
-                end
+                //end
                 
                 if(DATA_INPUT[15:8]=="#") // break point
                 begin

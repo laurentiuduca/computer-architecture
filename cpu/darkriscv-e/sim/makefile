@@ -26,6 +26,8 @@
 # OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. 
 
+# HARVARD = 1
+
 ifndef ICARUS
     ICARUS = iverilog
 endif
@@ -47,7 +49,7 @@ all: $(VCDS)
 	echo simulation ok.
 
 clean:
-	-rm $(VCDS) $(XSIM)
+	-rm $(VCDS) $(XSIM) -rf
 
 $(VCDS): $(XSIM)
 	./$(XSIM)

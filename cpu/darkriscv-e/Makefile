@@ -41,10 +41,10 @@ HARVARD = 1
 # CROSS = riscv-elf
 # CROSS = riscv32-unknown-elf
 # CROSS = riscv32-embedded-elf
-  CROSS = riscv32-embedded$(ENDIAN)-elf
+  CROSS = riscv-none-elf
 #CCPATH = /usr/local/share/toolchain-$(CROSS)/bin
- CCPATH = /usr/local/share/gcc-$(CROSS)/bin/
- ICARUS = /usr/bin/iverilog
+ CCPATH = /home/laur/lucru/rtos/riscv-none-elf-gcc/bin
+ ICARUS = iverilog
 
 # now you can just type 'make'
 

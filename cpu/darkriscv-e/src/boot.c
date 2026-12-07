@@ -35,6 +35,7 @@
 
 extern int banner(void);
 extern int main  (void);
+extern int putchar(int c);
 
 void boot(void)
 {
@@ -44,7 +45,8 @@ void boot(void)
     io = (volatile struct DARKIO *)(0x80000000);
     io->led = 5;
 
-    //printf("msg\r\n");
+    //putchar('A');
+    //putstr("gigi\n");
 
     /* end simulation */
     //*((unsigned int*)0x80000004) = 1;

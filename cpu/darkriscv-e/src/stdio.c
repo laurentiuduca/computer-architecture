@@ -92,8 +92,9 @@ char *gets(char *p,int s)
 
 void putstr(char *p)
 {
-    if(p) while(*p) putchar(*p++);
-    else putstr("(NULL)");
+    if(p) {while(*p) putchar(*p++);}
+    else 
+        putstr("(NULL)");
 }
 
 int puts(char *p)

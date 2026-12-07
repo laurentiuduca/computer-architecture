@@ -245,6 +245,15 @@ module darksocv
 
     always@(posedge CLK)
     begin
+        `ifdef laur0
+        if(WR&&DATA_ADDR[31])
+        begin
+            // end simulation
+            `ifdef SIMULATION
+                $display("DATA_ADDR=%x CPU_DATA_OUT=%x", DATA_ADDR, CPU_DATA_OUT);
+            `endif
+        end
+        `endif
 		if(WR&&DATA_ADDR[31]&&DATA_ADDR[3:0]==4'b0100)
         begin
 			// end simulation
